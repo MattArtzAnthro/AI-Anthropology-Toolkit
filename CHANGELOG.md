@@ -67,6 +67,14 @@ This project has three release tracks: the `ai-anthropology-toolkit` Python pack
 
 ## Package (`ai-anthropology-toolkit` on PyPI)
 
+### Unreleased
+- **Notebooks.** CrossRef Reference Verifier no longer reports a real DOI as
+  `DOI INVALID` because another agency registered it (arXiv and Zenodo use
+  DataCite, for example). A DOI that CrossRef does not have is looked up at
+  doi.org and compared the same way; only a DOI registered nowhere is invalid,
+  one without metadata goes to `REVIEW`, and the report says when retraction
+  status was not checked. A failed lookup is an `ERROR`, not an invalid DOI.
+
 ### 3.12.0 — 2026-11-24
 - **Formal models of the job store** (`formal/`): Lean 4 proofs of what
   `submit_batch` accepts and when a job is complete, and of what
